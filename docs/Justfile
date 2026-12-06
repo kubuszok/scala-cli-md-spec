@@ -1,0 +1,15 @@
+build:
+  uvx --from zensical zensical build
+
+serve: build
+  uvx --from zensical zensical serve
+
+test-snippets:
+  #!/usr/bin/env bash
+  set -euo pipefail
+  cd ..
+  # publish the current state of the library locally, so that both this script and the
+  # snippets in docs/docs (which use the md_spec_version macro) resolve it from the local repo
+  version="0.3.0-SNAPSHOT"
+  scala-cli --power publish local . --project-version "$version" --suppress-experimental-feature-warning
+  scala-cli run scripts/test-snippets.scala -- --extra "md-spec-version=$version" "$PWD/docs/docs"

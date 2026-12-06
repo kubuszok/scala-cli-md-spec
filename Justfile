@@ -15,6 +15,12 @@ publish-maven:
 publish-local:
 	@scala-cli --power publish local . --project-version {{project-version}} --suppress-experimental-feature-warning
 
+publish-local-snapshot:
+	@scala-cli --power publish local . --project-version 0.3.0-SNAPSHOT --suppress-experimental-feature-warning
+
+test-docs:
+	cd docs && just test-snippets
+
 test:
 	#!/usr/bin/env bash
 	set -euo pipefail
