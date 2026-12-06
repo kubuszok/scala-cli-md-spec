@@ -47,7 +47,7 @@ jobs:
             repo_args=()
             # scala-cli's gpg signer needs an explicit key ID - take it from the imported secret key
             key_id="$(gpg --list-secret-keys --with-colons | awk -F: '/^sec/{print $5; exit}')"
-            signer=(--signer gpg --gpgKey "$key_id")
+            signer=(--signer gpg --gpg-key "$key_id")
           else
             # no tag -> SNAPSHOT to the Sonatype snapshots repository, named like the sbt-based repos
             # (hearth/kindlings): <git describe --tags>-SNAPSHOT, e.g. 0.2.1-10-g62f994a-SNAPSHOT
