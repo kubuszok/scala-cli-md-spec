@@ -2,7 +2,7 @@
 
 ## Scala CLI
 
-Create `test-snippets.scala` (use Scala 3.9+ and JVM 26+!):
+Create `test-snippets.scala` (use Scala 3.9+ and JVM 17+; 26 recommended):
 
 ```scala
 // file: test-snippets.scala - part of runner setup

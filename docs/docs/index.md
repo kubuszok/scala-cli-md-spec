@@ -34,11 +34,12 @@ This library avoids that: each `//> using`-bearing snippet becomes its own test 
 
 ## Requirements
 
-The published artifact is compiled with Scala 3.9+ and requires JVM 26+ at runtime, so the `test-snippets.scala`
-script that uses it should declare:
+The published artifact is compiled with Scala 3.9+ and targets Java 17 bytecode (Scala 3.9's minimum), so it
+requires only JVM 17+ at runtime - the `test-snippets.scala` script that uses it should declare:
 
 ```scala
 //> using scala 3.9.0
+// JVM 17 or newer, e.g. 26
 //> using jvm 26
 ```
 
