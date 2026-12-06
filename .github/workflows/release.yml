@@ -6,6 +6,7 @@ on:
     tags: [ '*' ]
   pull_request:
     branches: [ master ]
+  workflow_dispatch: # lets us re-run a failed tag release after fixing the workflow
 
 jobs:
   release:
@@ -44,7 +45,9 @@ jobs:
             version="${GITHUB_REF#refs/tags/}"
             version="${version#v}" # tags here carry no v prefix, but accept it anyway
             repo_args=()
-            signer=(--signer gpg)
+            # scala-cli's gpg signer needs an explicit key ID - take it from the imported secret key
+            key_id="$(gpg --list-secret-keys --with-colons | awk -F: '/^sec/{print $5; exit}')"
+            signer=(--signer gpg --gpgKey "$key_id")
           else
             # no tag -> SNAPSHOT to the Sonatype snapshots repository, named like the sbt-based repos
             # (hearth/kindlings): <git describe --tags>-SNAPSHOT, e.g. 0.2.1-10-g62f994a-SNAPSHOT
