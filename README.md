@@ -16,7 +16,9 @@ Full documentation lives in [docs/](docs/) and is published as a [zensical](http
  * [Customization](docs/docs/customization.md) - how to plug in your own `Runner` (templates, versions, ignores)
 
 The documentation is tested with this very library - every `scala` snippet in `docs/docs/*.md` is compiled and run
-by `scripts/test-snippets.scala` (see `docs/Justfile`, target `test-snippets`).
+by `scripts/test-snippets.scala` (see `docs/Justfile`, target `test-snippets`). This runs in CI on every PR
+(`.github/workflows/ci.yml`, job `test-docs`), alongside the library's own test suite (`just test`) and the
+zensical site build.
 
 ## Quick start
 
