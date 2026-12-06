@@ -1,6 +1,8 @@
-//> using scala 3.3.6
-//> using jvm temurin:1.11.0.23
+//> using scala 3.9.0
+//> using jvm 26
 //> using dep "com.monovore::decline:2.5.0"
+//> using dep "com.vladsch.flexmark:flexmark:0.64.8"
+//> using dep "org.scala-lang::scala3-directives-parser:3.9.0"
 
 //> using publish.name "scala-cli-md-spec"
 //> using publish.organization "com.kubuszok"
