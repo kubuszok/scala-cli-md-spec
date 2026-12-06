@@ -9,7 +9,9 @@ test-snippets:
   set -euo pipefail
   cd ..
   # publish the current state of the library locally, so that both this script and the
-  # snippets in docs/docs (which use the md_spec_version macro) resolve it from the local repo
+  # snippets in docs/docs (which use the md_spec_version macro) resolve it from the local repo.
+  # NB: ./*.scala, not `.` - scripts/ must stay out of the published project build, because this very
+  # runner script depends on the SNAPSHOT it publishes (chicken-and-egg on a clean machine)
   version="0.3.0-SNAPSHOT"
-  scala-cli --power publish local . --project-version "$version" --suppress-experimental-feature-warning
+  scala-cli --power publish local ./*.scala --project-version "$version" --suppress-experimental-feature-warning
   scala-cli run scripts/test-snippets.scala -- --extra "md-spec-version=$version" "$PWD/docs/docs"
