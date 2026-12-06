@@ -171,10 +171,21 @@
       ```
 
  8. If `--list-only` flag is used, available snippets will be listed. Can be used with combination with `--test-only`
-    to make a "dry run", which snippets would be tested.
+    to make a "dry run", which snippets would be tested. Only snippets that would actually be run are listed; ignored
+    snippets are summarized at the end (see below).
 
 ## Progress reporting
 
-Snippets that will not be executed (e.g. pseudocode without `//> using`, or snippets your `Runner` ignores) are reported
-as ignored and do not consume progress numbers - `Snippet N/M` and `Progress: x%` always count only the snippets that
-will actually be run, so the percentage reflects the real remaining work.
+Snippets that will not be executed (e.g. pseudocode without `//> using`, or snippets your `Runner` ignores) are not
+counted towards the total and are not displayed during the run or the `--list-only` listing - `Snippet N/M` and
+`Progress: x%` always count only the snippets that will actually be run, so the percentage reflects the real remaining
+work. At the very end, a summary reports how many snippets were found in total, how many will run, and lists each
+ignored snippet with its location and reason, so it is possible to tell "recognized as a snippet but ignored" apart
+from "not recognized as a snippet at all":
+
+  ```text
+  Snippets: 8 found, 6 to run, 2 ignored
+  Ignored snippets:
+    basic.md#Pseudocode ignored[1] (basic.md:5) - pseudocode
+    basic.md#sbt ignored[1] (basic.md:15) - sbt example
+  ```

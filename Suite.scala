@@ -25,10 +25,8 @@ case class Suite(name: String, snippets: List[Snippet]) {
       val (failed, successfulOrIgnored) = snippets.filter(_.isTested).partitionMap { snippet =>
         val strategy = snippet.howToRun
         if strategy.isIgnored then
-          // ignored snippets are reported, but do not consume a progress number
-          ln()
-          import snippet.{hint, stableName}
-          log(yellow"Snippet $stableName ($hint) was ignored (${strategy match { case Runner.Strategy.Ignore(cause) => cause; case _ => "" }})")
+          // ignored snippets are not executed, do not consume a progress number and are not printed during the
+          // run - they are only listed in the summary at the end
           Right(Some(snippet))
         else
           currentTestNo += 1
@@ -114,11 +112,9 @@ case class Suite(name: String, snippets: List[Snippet]) {
                 log(green"Snippet $stableName ($hint) compiled successfully")
                 log(hl"Progress: $progress%")
                 None
-            case Runner.Strategy.Ignore(cause) =>
-              failFast:
-                log(yellow"Snippet $currentTestNo/$allSnippetsSize: ${snippet.stableName} (${snippet.hint}) was ignored ($cause)")
-                log(hl"Progress: $progress%")
-                Some(snippet)
+            case Runner.Strategy.Ignore(_) =>
+              // unreachable (handled by the isIgnored check above), kept for exhaustiveness
+              Right(Some(snippet))
       }
       val ignored = successfulOrIgnored.collect { case Some(snippet) => snippet }
       val tested = snippets.filter(_.isTested)

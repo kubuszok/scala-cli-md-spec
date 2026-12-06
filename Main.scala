@@ -4,6 +4,24 @@ import com.kubuszok.scalaclimdspec.reporting.*
 
 // program
 
+/** Prints the end summary of snippets that were detected but ignored: how many snippets were found in total, how
+  * many will actually run and which snippets were ignored (with the reason). This makes it possible to tell
+  * "recognized as a snippet but ignored" apart from "not recognized as a snippet at all".
+  */
+def logIgnoredSummary(found: Int, ignored: List[Snippet])(using Runner): Unit = {
+  ln()
+  log(hl"Snippets: $found found, ${found - ignored.size} to run, ${ignored.size} ignored")
+  if ignored.nonEmpty then {
+    log(yellow"Ignored snippets:")
+    ignored.foreach { snippet =>
+      val cause = snippet.howToRun match
+        case Runner.Strategy.Ignore(cause) => s" - $cause"
+        case _                             => ""
+      log(yellow"  ${snippet.stableName} (${snippet.hint})$cause")
+    }
+  }
+}
+
 /** List snippets using [[Runner]]. */
 val listSnippetsWithRunner: Runner ?=> Unit = {
   log(hl"Listing snippets in ${summon[Runner].docsDir}")
@@ -17,10 +35,12 @@ val listSnippetsWithRunner: Runner ?=> Unit = {
   }
   suites.foreach { suite =>
     log(hl"Suite: ${suite.name}")
-    suite.dryRun.foreach { snippet =>
+    // only snippets that will actually be run are listed; ignored ones are summarized at the end
+    suite.toRun.foreach { snippet =>
       log(hl"  ${snippet.stableName} (${snippet.hint})")
     }
   }
+  logIgnoredSummary(suites.map(_.dryRun.size).sum, suites.flatMap(_.dryRun.filter(_.howToRun.isIgnored)))
 }
 
 /** Run tests using [[Runner]]. */
@@ -38,11 +58,14 @@ val testSnippetsWithRunner: Runner ?=> Unit = {
   // them would make the progress report lie about how much work remains
   val allSnippetsSize = suites.map(_.toRun.size).sum
   var runSoFar = 0
-  val (failed, succeed) = suites.map { suite =>
+  val results = suites.map { suite =>
     val result = suite.run(allSnippetsSize, runSoFar)
     runSoFar += result.executed
     result
-  }.partition(_.failed.nonEmpty)
+  }
+  // ignored snippets are not printed during the run, only summarized here, at the end
+  logIgnoredSummary(suites.map(_.dryRun.size).sum, results.flatMap(_.ignored))
+  val (failed, succeed) = results.partition(_.failed.nonEmpty)
   ln()
   if failed.nonEmpty then {
     log(red"Failed suites:")
