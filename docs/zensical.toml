@@ -5,6 +5,14 @@ repo_url = "https://github.com/kubuszok/scala-cli-md-spec"
 edit_uri = "edit/master/docs/docs/"
 docs_dir = "docs"
 
+nav = [
+  { "Welcome" = "index.md" },
+  { "Usage" = "usage.md" },
+  { "Rules of the game" = "rules.md" },
+  { "Customization" = "customization.md" },
+]
+
+
 [project.validation]
 invalid_links = true
 invalid_link_anchors = true
@@ -62,13 +70,6 @@ primary = "black"
 [project.theme.palette.toggle]
 icon = "material/brightness-4"
 name = "Switch to system preference"
-
-nav = [
-  { "Welcome" = "index.md" },
-  { "Usage" = "usage.md" },
-  { "Rules of the game" = "rules.md" },
-  { "Customization" = "customization.md" },
-]
 
 [project.markdown_extensions]
 "pymdownx.details" = {}
