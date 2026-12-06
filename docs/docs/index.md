@@ -1,4 +1,4 @@
-# scala-cli-md-spec
+# ScalaCLI.md Spec
 
 Turn each Scala CLI snippet from your markdown documentation into a test case and each markdown document into a test suite.
 

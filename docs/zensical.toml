@@ -1,5 +1,5 @@
 [project]
-site_name = "scala-cli-md-spec documentation"
+site_name = "ScalaCLI.md Spec documentation"
 site_url = "https://kubuszok.com/scala-cli-md-spec/"
 repo_url = "https://github.com/kubuszok/scala-cli-md-spec"
 edit_uri = "edit/master/docs/docs/"
@@ -20,7 +20,7 @@ invalid_link_anchors = true
 copyright = """
 <div style="color: var(--md-footer-fg-color--lighter)">
 Copyright © 2024-2026, <a href="https://kubuszok.com" target="_blank" rel="noopener">Kubuszok.com</a>.<br />
-scala-cli-md-spec is FOSS licensed under Apache 2.0<br />
+ScalaCLI.md Spec is FOSS licensed under Apache 2.0<br />
 </div>
 """
 
