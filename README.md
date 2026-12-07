@@ -1,24 +1,14 @@
 # ScalaCLI.md Spec
 
+[![CI build](https://github.com/kubuszok/scala-cli-md-spec/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/kubuszok/scala-cli-md-spec/actions)
+[![License](https://img.shields.io/:license-Apache%202-green.svg)](http://www.apache.org/licenses/LICENSE-2.0.txt)
+[![Documentation Status](https://readthedocs.org/projects/scala-cli-md-spec/badge/?version=latest)](https://scala-cli-md-spec.readthedocs.io)
+
 Turn each Scala CLI snippet from your markdown documentation into a test case and each markdown document into a test suite.
 
-Each snippet is extracted from the markdown (parsed with [flexmark-java](https://github.com/vsch/flexmark-java),
-with `//> using` directives parsed by the official [scala3-directives-parser](https://github.com/scala/scala3)),
-written to its own temporary directory and run as a standalone [Scala CLI](https://scala-cli.virtuslab.org/) snippet -
-so every example is self-contained and reproducible thanks to its `//> using` directives.
-
-## Documentation
-
-Full documentation lives in [docs/](docs/) and is published as a [zensical](https://zensical.org)-built site:
-
- * [Usage](docs/docs/usage.md) - how to set up `test-snippets.scala` and run the tests
- * [Rules of the game](docs/docs/rules.md) - how snippets are discovered and what is expected of them
- * [Customization](docs/docs/customization.md) - how to plug in your own `Runner` (templates, versions, ignores)
-
-The documentation is tested with this very library - every `scala` snippet in `docs/docs/*.md` is compiled and run
-by `scripts/test-snippets.scala` (see `docs/Justfile`, target `test-snippets`). This runs in CI on every PR
-(`.github/workflows/ci.yml`, job `test-docs`), alongside the library's own test suite (`just test`) and the
-zensical site build.
+ScalaCLI.md Spec documentation is available at https://scala-cli-md-spec.readthedocs.io (built with
+[zensical](https://zensical.org) from the sources in [docs/](docs/); every `scala` snippet in it is compiled and run
+by this very library).
 
 ## Quick start
 
@@ -35,24 +25,13 @@ import com.kubuszok.scalaclimdspec.*
 
 ```bash
 scala-cli run test-snippets.scala -- "$PWD/docs"
-```
-
-or, without any setup, straight from Coursier:
-
-```bash
+# or, without any setup file, straight from Coursier:
 coursier launch com.kubuszok:scala-cli-md-spec_3:0.3.0 -M com.kubuszok.scalaclimdspec.testSnippets -- "$PWD/docs"
 ```
 
-## Why though
+## Contribution
 
-Some people would ask: if you need to make sure code in your documentation compiles, why not use something like [mdoc](https://scalameta.org/mdoc/)?
-
-Well, because mdoc doesn't work for all cases: it requires picking a specific documentation tool, makes it difficult to
-have different Scala versions/libraries/compiler options in each snippet, and depends on build-time settings, so
-copy-pasted code might not work for users. Scala CLI's own markdown mode considers all snippets to share one scope.
-
-This library extracts each `//> using`-bearing snippet into a separate directory and runs it as a standalone snippet,
-so each example stays self-contained and reproducible.
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
