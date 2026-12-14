@@ -20,8 +20,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      # Maven Central rate-limits CI runners: resolve from Google's mirror first, repo1 as fallback.
-      - uses: kubuszok/github-actions/maven-central-mirror@main
       # Caches what scala-cli downloads for the test suite (Maven Central rate-limits GitHub runners: HTTP 429).
       - uses: actions/cache/restore@v6
         with:
@@ -32,12 +30,13 @@ jobs:
           restore-keys: |
             test-coursier-${{ runner.os }}-
       - uses: extractions/setup-just@v4
-      - uses: coursier/setup-action@v3.1.1
+      - uses: kubuszok/github-actions/setup-scala@main
         with:
           # the project targets JVM 26 (`//> using jvm 26`); pinning it also makes the action
           # put the coursier bin dir on PATH
           jvm: 'temurin:26'
           apps: scala-cli:1.19.0
+          cache: false
       - name: Ensure scala-cli is on PATH
         run: echo "$COURSIER_BIN_DIR" >> "$GITHUB_PATH"
       - name: Run test suite
@@ -61,9 +60,6 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      # Maven Central rate-limits CI runners: resolve from Google's mirror first, repo1 as fallback.
-      - uses: kubuszok/github-actions/maven-central-mirror@main
-      - uses: coursier/cache-action@v9
       - uses: actions/cache/restore@v6
         with:
           path: |
@@ -74,7 +70,7 @@ jobs:
           restore-keys: |
             docs-coursier-${{ runner.os }}-
       - uses: extractions/setup-just@v4
-      - uses: coursier/setup-action@v3.1.1
+      - uses: kubuszok/github-actions/setup-scala@main
         with:
           jvm: 'temurin:26'
           apps: scala-cli:1.19.0
