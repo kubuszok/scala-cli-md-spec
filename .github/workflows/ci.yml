@@ -105,6 +105,9 @@ jobs:
         with:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v7
+        with:
+          # `uvx zensical` has no lock file to key a cache on: a cache would never be invalidated.
+          enable-cache: false
       - name: Build docs with zensical
         working-directory: docs
         run: uvx --from zensical zensical build
